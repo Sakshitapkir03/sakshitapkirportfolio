@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeMo Relay — Sakshi Tapkir</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', -apple-system, sans-serif; background: #080810; color: #fff; min-height: 100vh; }
+    a { color: inherit; text-decoration: none; }
+    nav { display: flex; gap: 48px; justify-content: center; padding: 32px 0; font-size: 0.72rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+    nav a:hover { color: rgba(255,255,255,0.9); transition: color 0.2s; }
+    .page { max-width: 900px; margin: 0 auto; padding: 40px clamp(24px, 8vw, 100px) 120px; }
+    .eyebrow { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: #818CF8; margin-bottom: 20px; }
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 800; line-height: 1.0; letter-spacing: -0.02em; margin-bottom: 32px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 56px; }
+    .meta span { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 2px; }
+    .live-link { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 56px; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: #818CF8; border: 1px solid rgba(129,140,248,0.3); padding: 8px 18px; border-radius: 2px; transition: background 0.2s, border-color 0.2s; }
+    .live-link:hover { background: rgba(129,140,248,0.08); border-color: #818CF8; }
+    .divider { width: 48px; height: 1px; background: #818CF8; margin-bottom: 40px; }
+    .description { font-size: clamp(1.15rem, 2vw, 1.35rem); font-weight: 300; line-height: 1.85; color: rgba(255,255,255,0.75); max-width: 680px; }
+    .description + .description { margin-top: 24px; }
+    .media-section { margin-top: 80px; }
+    .media-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 20px; }
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .media-slot { background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,255,255,0.1); border-radius: 4px; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.2); }
+    .contrib { list-style: none; margin-top: 56px; display: flex; flex-direction: column; gap: 18px; max-width: 680px; }
+    .contrib li { position: relative; padding-left: 22px; font-size: 1.05rem; font-weight: 300; line-height: 1.7; color: rgba(255,255,255,0.75); }
+    .contrib li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 7px; height: 7px; border-radius: 50%; background: #818CF8; }
+    .contrib code { font-family: 'SF Mono', Menlo, Consolas, monospace; font-size: 0.85em; padding: 1px 6px; border-radius: 3px; background: rgba(129,140,248,0.12); color: #C7D2FE; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#projects">Projects</a>
+  </nav>
+  <div class="page">
+    <div class="eyebrow">Open Source &middot; NVIDIA</div>
+    <h1>NeMo Relay</h1>
+    <div class="meta">
+      <span>Rust</span><span>LLM Codecs</span><span>Streaming</span><span>Testing</span><span>4 PRs Merged</span>
+    </div>
+    <a href="https://github.com/NVIDIA/NeMo-Relay/pulls?q=is%3Apr+author%3ASakshitapkir03+is%3Amerged" target="_blank" rel="noopener noreferrer" class="live-link">
+      ↗ View Merged PRs
+    </a>
+    <div class="divider"></div>
+    <p class="description">
+      NeMo Relay is NVIDIA's open-source agent runtime and library. It manages execution scope, lifecycle events, and middleware around tool and LLM calls, across several languages.
+    </p>
+    <p class="description">
+      I contributed to how the runtime decodes Anthropic responses, so that refusals, streamed token usage, and mid-stream errors are recorded correctly. I also made the CLI's concurrency tests reliable. All four pull requests were reviewed and merged to main.
+    </p>
+    <div class="media-section">
+      <div class="media-label">Contributions</div>
+      <ul class="contrib" style="margin-top:0">
+        <li>Mapped Anthropic <code>refusal</code> stop reasons to <code>ContentFilter</code> so refused responses are classified correctly.</li>
+        <li>Kept Anthropic stream token usage when <code>message_delta</code> reports null values.</li>
+        <li>Recorded Anthropic in-stream error events as failed calls, for accurate observability.</li>
+        <li>Raised the open-file limit so the CLI's HTTP/1.1 concurrency tests stop failing.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
