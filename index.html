@@ -893,46 +893,22 @@
 
     #opensource .sec-title { position: relative; z-index: 1; }
 
-    .os-card {
+    .os-wrap {
       position: relative;
       z-index: 1;
       max-width: 860px;
       margin: 0 auto;
-      padding: clamp(24px, 4vw, 48px);
-      border: 1px solid rgba(129,140,248,0.25);
-      border-radius: 6px;
-      background: rgba(255,255,255,0.02);
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
     }
 
-    .os-head {
+    .os-meta {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: flex-start;
       gap: 24px;
-      margin-bottom: 28px;
-    }
-
-    .os-org {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      color: #76B900;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .os-repo {
-      font-size: clamp(1.4rem, 3vw, 2rem);
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 10px;
-    }
-
-    .os-desc {
-      font-size: 0.92rem;
-      line-height: 1.6;
-      color: rgba(255,255,255,0.6);
-      max-width: 520px;
     }
 
     .os-stat {
@@ -958,61 +934,11 @@
       color: rgba(255,255,255,0.55);
     }
 
-    .os-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .os-list li {
-      position: relative;
-      padding-left: 20px;
-      font-size: 0.92rem;
-      line-height: 1.6;
-      color: rgba(255,255,255,0.72);
-    }
-
-    .os-list li::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 0.6em;
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: #818CF8;
-    }
-
-    .os-list code {
-      font-family: 'SF Mono', Menlo, Consolas, monospace;
-      font-size: 0.85em;
-      padding: 1px 6px;
-      border-radius: 3px;
-      background: rgba(129,140,248,0.12);
-      color: #C7D2FE;
-    }
-
-    .os-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 32px;
-    }
-
-    .os-tags span {
-      padding: 5px 12px;
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: rgba(255,255,255,0.65);
-    }
-
     .os-btn { text-decoration: none; }
 
     @media (max-width: 600px) {
-      .os-head { flex-direction: column; }
+      .os-wrap { grid-template-columns: 1fr; }
+      .os-meta { align-items: center; }
     }
 
     /* =============================================
@@ -1200,25 +1126,6 @@
 <section id="projects" aria-label="Projects">
   <h2 class="sec-title">Projects</h2>
   <div class="proj-grid">
-
-    <div class="proj-tile" style="cursor:pointer">
-      <div class="proj-tile-bg nemo-tile-bg">
-        <div class="nemo-tile-art" aria-hidden="true">
-          <span class="nemo-tile-org">NVIDIA &middot; Open Source</span>
-          <code>stop_reason: "refusal"</code>
-          <code class="nemo-arrow">&rarr; ContentFilter</code>
-          <span class="nemo-tile-badge">4 PRs merged</span>
-        </div>
-      </div>
-      <div class="proj-tile-overlay"></div>
-      <div class="proj-tile-stack">
-        <span>Rust</span><span>LLM Codecs</span><span>Streaming</span><span>Open Source</span>
-      </div>
-      <div class="proj-tile-text">NeMo Relay</div>
-      <div class="proj-tile-desc">
-        <p>Open-source contributions to NVIDIA NeMo Relay, a multi-language agent runtime for tool and LLM calls. Four PRs merged to main fix how Anthropic responses are recorded: refusals, null usage in streams, and in-stream errors. Another makes the CLI's concurrency tests reliable.</p>
-      </div>
-    </div>
 
     <div class="proj-tile" style="cursor:pointer">
       <div class="proj-tile-bg" style="background:#0e0d0b">
@@ -1429,28 +1336,32 @@
 <!-- ==================== OPEN SOURCE ==================== -->
 <section id="opensource" aria-label="Open Source Contributions">
   <h2 class="sec-title">Open Source</h2>
-  <div class="os-card">
-    <div class="os-head">
-      <div>
-        <div class="os-org">NVIDIA</div>
-        <div class="os-repo">NeMo Relay</div>
-        <p class="os-desc">Multi-language agent runtime for execution scope management, lifecycle events, and middleware on tool and LLM calls.</p>
+  <div class="os-wrap">
+      <div class="proj-tile os-tile" style="cursor:pointer">
+        <div class="proj-tile-bg nemo-tile-bg">
+          <div class="nemo-tile-art" aria-hidden="true">
+            <span class="nemo-tile-org">NVIDIA &middot; Open Source</span>
+            <code>stop_reason: "refusal"</code>
+            <code class="nemo-arrow">&rarr; ContentFilter</code>
+            <span class="nemo-tile-badge">4 PRs merged</span>
+          </div>
+        </div>
+        <div class="proj-tile-overlay"></div>
+        <div class="proj-tile-stack">
+          <span>Rust</span><span>LLM Codecs</span><span>Streaming</span><span>Open Source</span>
+        </div>
+        <div class="proj-tile-text">NeMo Relay</div>
+        <div class="proj-tile-desc">
+          <p>Open-source contributions to NVIDIA NeMo Relay, a multi-language agent runtime for tool and LLM calls. Four PRs merged to main fix how Anthropic responses are recorded: refusals, null usage in streams, and in-stream errors. Another makes the CLI's concurrency tests reliable.</p>
+        </div>
       </div>
+    <div class="os-meta">
       <div class="os-stat">
         <span class="os-stat-num">4</span>
         <span class="os-stat-label">PRs merged<br>to main</span>
       </div>
+      <a href="https://github.com/NVIDIA/NeMo-Relay/pulls?q=is%3Apr+author%3ASakshitapkir03+is%3Amerged" target="_blank" rel="noopener" class="btn-resume os-btn">View Merged PRs on GitHub</a>
     </div>
-    <ul class="os-list">
-      <li>Mapped Anthropic <code>refusal</code> stop reasons to <code>ContentFilter</code> so refused responses are classified correctly.</li>
-      <li>Preserved Anthropic stream token usage when <code>message_delta</code> reports null values.</li>
-      <li>Recorded Anthropic in-stream error events as failed calls for accurate observability.</li>
-      <li>Stabilized HTTP/1.1 concurrency tests in the CLI by raising the open-file limit.</li>
-    </ul>
-    <div class="os-tags">
-      <span>Rust</span><span>LLM Codecs</span><span>Streaming</span><span>Testing</span>
-    </div>
-    <a href="https://github.com/NVIDIA/NeMo-Relay/pulls?q=is%3Apr+author%3ASakshitapkir03+is%3Amerged" target="_blank" rel="noopener" class="btn-resume os-btn">View Merged PRs on GitHub</a>
   </div>
 </section>
 
@@ -1534,7 +1445,8 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     });
   }, { threshold: 0.12 });
 
-  document.querySelectorAll('.proj-tile').forEach(function(tile, i) {
+  document.querySelectorAll('.proj-tile').forEach(function(tile) {
+    var i = Array.prototype.indexOf.call(tile.parentNode.children, tile);
     tile.style.transitionDelay = (i * 90) + 'ms';
     obs.observe(tile);
   });
